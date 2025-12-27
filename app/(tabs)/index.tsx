@@ -1,5 +1,6 @@
 import { Greeting } from '@/components/greeting';
 import HabitCard from '@/components/habit-card';
+import { Screen } from '@/components/screen';
 import { StyleSheet, View } from 'react-native';
 
 export default function HomeScreen() {
@@ -10,14 +11,16 @@ export default function HomeScreen() {
   ];
 
   return (
-    <View style={styles.container}>
-      <Greeting name='Oscar' />
-      <View style={{ gap: 12 }}>
-        {habits.map(({ id, ...habit }) => (
-          <HabitCard key={id} {...habit} />
-        ))}
+    <Screen>
+      <View style={styles.container}>
+        <Greeting name='Oscar' />
+        <View style={{ gap: 12 }}>
+          {habits.map(({ id, ...habit }) => (
+            <HabitCard key={id} {...habit} />
+          ))}
+        </View>
       </View>
-    </View>
+    </Screen>
   );
 }
 
