@@ -9,16 +9,29 @@ export const Greeting = ({ name }: { name: string }) => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.titulo}>
+      <Text style={styles.title}>
         {saludo}, {name}.
       </Text>
-      <Text style={styles.fecha}>{fecha.toLocaleDateString()}</Text>
+      <Text style={styles.subtitle}>
+        Hoy es {fecha.toLocaleDateString()} - {fecha.toLocaleTimeString()}
+      </Text>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <Text>izquierda</Text>
+        <Text>Centro</Text>
+        <Text>Derecha</Text>
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { padding: 16 },
-  titulo: { fontSize: 18, fontWeight: '600' },
-  fecha: { color: '#666', marginTop: 4 },
+  container: { gap: 4, marginBottom: 16 },
+  title: { fontSize: 18, fontWeight: '700' },
+  subtitle: { fontSize: 12, color: '#475569' },
 });
