@@ -1,12 +1,22 @@
-import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Greeting } from '@/components/greeting';
+import HabitCard from '@/components/habit-card';
+import { StyleSheet, View } from 'react-native';
 
 export default function HomeScreen() {
+  const habits = [
+    { id: 'h1', title: 'Beber agua', streak: 3, isComplete: true },
+    { id: 'h2', title: 'Hacer ejercicio', streak: 1, isComplete: false },
+    { id: 'h3', title: 'Leer un libro', streak: 7, isComplete: false },
+  ];
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Mi primera app</Text>
-      <Text style={styles.subtitle}>Guarda y ves el cambio</Text>
-      <Link href='/about'>Ir a sobre mi</Link>
+      <Greeting name='Oscar' />
+      <View style={{ gap: 12 }}>
+        {habits.map(({ id, ...habit }) => (
+          <HabitCard key={id} {...habit} />
+        ))}
+      </View>
     </View>
   );
 }
@@ -19,14 +29,5 @@ const styles = StyleSheet.create({
     backgroundColor: '#F2F6FF',
     padding: 24,
     gap: 8,
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: '#0F172A',
-  },
-  subtitle: {
-    fontSize: 14,
-    color: '#334155',
   },
 });
