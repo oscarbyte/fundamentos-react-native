@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
@@ -5,6 +6,7 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <Text style={styles.title}>Mi primera app</Text>
       <Text style={styles.subtitle}>Guarda y ves el cambio</Text>
+      <Link href='/about'>Ir a sobre mi</Link>
     </View>
   );
 }
