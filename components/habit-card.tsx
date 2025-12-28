@@ -1,23 +1,38 @@
-import React from 'react';
+import type { FC } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 type Props = {
   title: string;
   streak: number;
-  isComplete?: boolean;
+  isCompleted?: boolean;
+  priority: 'low' | 'medium' | 'high';
 };
 
-export default function HabitCard({ title, streak, isComplete }: Props) {
+export const HabitCard: FC<Props> = ({
+  title,
+  streak,
+  isCompleted,
+  priority = 'medium',
+}) => {
   return (
-    <View style={[styles.card, isComplete && styles.cardDone]}>
+    <View style={[styles.card, isCompleted && styles.cardDone]}>
       <View style={styles.row}>
         <Text style={styles.title}>{title}</Text>
-        {isComplete && <Text style={styles.badge}>✓</Text>}
+        <Text style={[styles.badge, priorityStyles[priority]]}>{priority}</Text>
+      </View>
+      <View style={styles.row}>
+        {isCompleted && <Text style={styles.badge}>✓ Hoy</Text>}
         <Text style={styles.streak}> 🔥 {streak} días</Text>
       </View>
     </View>
   );
-}
+};
+
+const priorityStyles: Record<Props['priority'], object> = {
+  low: { backgroundColor: '#ECFCCB', color: '#3F6212' },
+  medium: { backgroundColor: '#FEF9C3', color: '#92400E' },
+  high: { backgroundColor: '#EF4444', color: '#9F1239' },
+};
 
 const styles = StyleSheet.create({
   card: {
@@ -26,11 +41,11 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 6,
     shadowColor: '#000',
-    shadowOpacity: 0.8,
+    shadowOpacity: 0.08,
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
-  cardDone: { backgroundColor: '#22C55E', borderWidth: 1 },
+  cardDone: { borderColor: '#22C55E', borderWidth: 1 },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',

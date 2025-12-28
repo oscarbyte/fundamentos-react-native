@@ -1,13 +1,31 @@
 import { Greeting } from '@/components/greeting';
-import HabitCard from '@/components/habit-card';
+import { HabitCard } from '@/components/habit-card';
 import { Screen } from '@/components/screen';
 import { StyleSheet, View } from 'react-native';
 
 export default function HomeScreen() {
   const habits = [
-    { id: 'h1', title: 'Beber agua', streak: 3, isComplete: true },
-    { id: 'h2', title: 'Hacer ejercicio', streak: 1, isComplete: false },
-    { id: 'h3', title: 'Leer un libro', streak: 7, isComplete: false },
+    {
+      id: 'h1',
+      title: 'Beber agua',
+      streak: 3,
+      isCompleted: true,
+      priority: 'high' as const,
+    },
+    {
+      id: 'h2',
+      title: 'Hacer ejercicio',
+      streak: 1,
+      isCompleted: false,
+      priority: 'medium' as const,
+    },
+    {
+      id: 'h3',
+      title: 'Leer un libro',
+      streak: 7,
+      isCompleted: false,
+      priority: 'low' as const,
+    },
   ];
 
   return (
