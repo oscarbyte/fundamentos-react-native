@@ -1,9 +1,19 @@
+import { useThemeColor } from '@/hooks/use-theme-color';
 import type { FC, PropsWithChildren } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { ThemedView } from './themed-view';
 
-export const Screen: FC<PropsWithChildren> = ({ children }) => (
-  <View style={style.screen}>{children}</View>
-);
+export const Screen: FC<PropsWithChildren> = ({ children }) => {
+  const bg = useThemeColor({}, 'background');
+
+  return (
+    <ThemedView
+      style={[style.screen, { backgroundColor: bg, paddingHorizontal: 16 }]}
+    >
+      {children}
+    </ThemedView>
+  );
+};
 
 export const style = StyleSheet.create({
   screen: {
