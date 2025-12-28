@@ -15,17 +15,6 @@ export const Greeting = ({ name }: { name: string }) => {
       <Text style={styles.subtitle}>
         Hoy es {fecha.toLocaleDateString()} - {fecha.toLocaleTimeString()}
       </Text>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <Text>izquierda</Text>
-        <Text>Centro</Text>
-        <Text>Derecha</Text>
-      </View>
     </View>
   );
 };
