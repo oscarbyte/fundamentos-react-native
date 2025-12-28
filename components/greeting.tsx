@@ -1,5 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ThemedText } from './themed-text';
 
 export const Greeting = ({ name }: { name: string }) => {
   const fecha = new Date();
@@ -9,12 +10,12 @@ export const Greeting = ({ name }: { name: string }) => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>
+      <ThemedText style={styles.title}>
         {saludo}, {name}.
-      </Text>
-      <Text style={styles.subtitle}>
+      </ThemedText>
+      <ThemedText style={styles.subtitle}>
         Hoy es {fecha.toLocaleDateString()} - {fecha.toLocaleTimeString()}
-      </Text>
+      </ThemedText>
     </View>
   );
 };

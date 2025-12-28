@@ -1,5 +1,6 @@
 import type { FC } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { ThemedText } from './themed-text';
 
 type Props = {
   title: string;
@@ -17,12 +18,14 @@ export const HabitCard: FC<Props> = ({
   return (
     <View style={[styles.card, isCompleted && styles.cardDone]}>
       <View style={styles.row}>
-        <Text style={styles.title}>{title}</Text>
-        <Text style={[styles.badge, priorityStyles[priority]]}>{priority}</Text>
+        <ThemedText style={styles.title}>{title}</ThemedText>
+        <ThemedText style={[styles.badge, priorityStyles[priority]]}>
+          {priority}
+        </ThemedText>
       </View>
       <View style={styles.row}>
-        {isCompleted && <Text style={styles.badge}>✓ Hoy</Text>}
-        <Text style={styles.streak}> 🔥 {streak} días</Text>
+        {isCompleted && <ThemedText style={styles.badge}>✓ Hoy</ThemedText>}
+        <ThemedText style={styles.streak}> 🔥 {streak} días</ThemedText>
       </View>
     </View>
   );
