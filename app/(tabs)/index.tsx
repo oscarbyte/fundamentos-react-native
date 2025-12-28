@@ -1,7 +1,9 @@
 import { Greeting } from '@/components/greeting';
 import { HabitCard } from '@/components/habit-card';
+import { ProfileHeader } from '@/components/profile-header';
 import { Screen } from '@/components/screen';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function HomeScreen() {
   const habits = [
@@ -30,25 +32,15 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <View style={styles.container}>
+      <SafeAreaView>
+        <ProfileHeader name='Oscar' role='dev' />
         <Greeting name='Oscar' />
         <View style={{ gap: 12 }}>
           {habits.map(({ id, ...habit }) => (
             <HabitCard key={id} {...habit} />
           ))}
         </View>
-      </View>
+      </SafeAreaView>
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#F2F6FF',
-    padding: 24,
-    gap: 8,
-  },
-});
