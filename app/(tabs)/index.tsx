@@ -1,11 +1,11 @@
 import { Greeting } from '@/components/greeting';
 import { HabitCard } from '@/components/habit-card';
+import { PrimaryButton } from '@/components/primary-button';
 import { ProfileHeader } from '@/components/profile-header';
 import { Screen } from '@/components/screen';
-import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 type Habit = {
@@ -47,9 +47,7 @@ export default function HomeScreen() {
   const border = useThemeColor({}, 'border');
   const surface = useThemeColor({}, 'surface');
   const primary = useThemeColor({}, 'primary');
-  const onPrimary = useThemeColor({}, 'onPrimary');
   const text = useThemeColor({}, 'text');
-  const muted = useThemeColor({}, 'muted');
 
   const toggle = useCallback((id: string) => {
     setItems((prev) =>
@@ -102,20 +100,25 @@ export default function HomeScreen() {
               { backgroundColor: surface, borderColor: border, color: text },
             ]}
           />
-          <Pressable
+          <PrimaryButton
+            title='Agregar'
             onPress={addHabit}
             style={[style.addBtn, { backgroundColor: primary }]}
-          >
-            <ThemedText style={{ color: onPrimary, fontWeight: 'bold' }}>
-              Agregar
-            </ThemedText>
-          </Pressable>
+          />
         </View>
-        <View style={{ gap: 12 }}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{
+            paddingBottom: 32,
+            gap: 12,
+            marginTop: 16,
+            marginBottom: 16,
+          }}
+        >
           {items.map(({ id, ...habit }) => (
             <HabitCard key={id} {...habit} onToggle={() => toggle(id)} />
           ))}
-        </View>
+        </ScrollView>
       </SafeAreaView>
     </Screen>
   );
